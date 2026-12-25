@@ -14,6 +14,7 @@ from sphinx.util import logging
 from sphinx.util import parselinenos
 from sphinx.util.docutils import SphinxDirective
 from sphinx.util.nodes import set_source_info
+from sphinx.directives import optional_int
 from sphinx.directives.code import dedent_lines
 from sphinx.directives.code import CodeBlock
 from sphinx.directives.code import logger
@@ -118,9 +119,9 @@ class RemoteLiteralIncludeReader(object):
                 self.start_filter,
                 self.end_filter,
                 self.lines_filter,
+                self.dedent_filter,
                 self.prepend_filter,
                 self.append_filter,
-                self.dedent_filter,
             ]
             lines = self.read_file(self.url, location=location)
             for func in filters:
@@ -292,7 +293,7 @@ class RemoteLiteralInclude(SphinxDirective):
     optional_arguments = 0
     final_argument_whitespace = True
     option_spec = {
-        "dedent": int,
+        "dedent": optional_int,
         "linenos": directives.flag,
         "lineno-start": int,
         "lineno-match": directives.flag,
