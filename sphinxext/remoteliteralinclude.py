@@ -321,11 +321,6 @@ class RemoteLiteralInclude(SphinxDirective):
             return [
                 document.reporter.warning("File insertion disabled", line=self.lineno)
             ]
-        # convert options['diff'] to absolute path
-        if "diff" in self.options:
-            _, path = self.env.relfn2path(self.options["diff"])
-            self.options["diff"] = path
-
         try:
             location = self.state_machine.get_source_and_line(self.lineno)
             url = self.arguments[0]
